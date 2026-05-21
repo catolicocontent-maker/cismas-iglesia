@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cismas en la Iglesia Católica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500&family=Source+Sans+3:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0e0c0a;
+    --bg2:       #161310;
+    --bg3:       #1f1a15;
+    --gold:      #c9a84c;
+    --gold-dim:  #8a6e2f;
+    --gold-pale: #f0dfa0;
+    --text:      #e8e0d0;
+    --text-dim:  #9e9080;
+    --text-faint:#5a5248;
+    --red:       #8b3a2a;
+    --red-light: #c96644;
+    --teal:      #2a6b5e;
+    --teal-light:#4da890;
+    --border:    rgba(201,168,76,0.15);
+    --border-hi: rgba(201,168,76,0.4);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    margin-bottom: 64px;
+    position: relative;
+  }
+  .header::before {
+    content: '✦';
+    display: block;
+    font-size: 14px;
+    color: var(--gold-dim);
+    margin-bottom: 16px;
+    letter-spacing: 6px;
+  }
+  .header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(22px, 4vw, 34px);
+    font-weight: 400;
+    color: var(--gold-pale);
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .header p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--text-dim);
+  }
+  .header-rule {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px auto 0;
+    max-width: 320px;
+  }
+  .header-rule span { flex: 1; height: 1px; background: var(--border-hi); }
+  .header-rule i { color: var(--gold-dim); font-size: 10px; }
+
+  /* ── Era labels ── */
+  .era {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin: 48px 0 20px 44px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .era::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── Timeline spine ── */
+  .spine {
+    position: relative;
+    padding-left: 44px;
+  }
+  .spine::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold-dim) 5%, var(--gold-dim) 95%, transparent);
+  }
+
+  /* ── Event cards ── */
+  .event {
+    position: relative;
+    margin-bottom: 16px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .event:nth-child(1) { animation-delay: 0.05s; }
+  .event:nth-child(2) { animation-delay: 0.1s; }
+  .event:nth-child(3) { animation-delay: 0.15s; }
+  .event:nth-child(4) { animation-delay: 0.2s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .dot {
+    position: absolute;
+    left: -37px;
+    top: 20px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold-dim);
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .dot::after {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+    transition: background 0.2s;
+  }
+  .event.open .dot,
+  .card:hover ~ .dot,
+  .card:focus ~ .dot { border-color: var(--gold); }
+  .event.open .dot::after { background: var(--gold); transform: scale(1.2); }
+
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: border-color 0.25s, background 0.25s;
+    user-select: none;
+  }
+  .card:hover { border-color: var(--border-hi); background: var(--bg3); }
+  .event.open .card { border-color: var(--border-hi); background: var(--bg3); }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .card-left { flex: 1; min-width: 0; }
+
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--gold-pale);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+
+  .pill {
+    font-size: 10px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.06em;
+    padding: 2px 9px;
+    border-radius: 20px;
+    border: 1px solid;
+  }
+  .pill-teal   { background: rgba(42,107,94,0.25);  color: var(--teal-light);  border-color: rgba(77,168,144,0.35); }
+  .pill-gold   { background: rgba(138,110,47,0.2);  color: var(--gold);        border-color: rgba(201,168,76,0.35); }
+  .pill-red    { background: rgba(139,58,42,0.25);  color: var(--red-light);   border-color: rgba(201,100,68,0.35); }
+  .pill-dim    { background: rgba(90,82,72,0.2);    color: var(--text-dim);    border-color: rgba(90,82,72,0.35); }
+
+  .card-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .year {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    color: var(--gold-dim);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .chevron {
+    font-size: 11px;
+    color: var(--text-faint);
+    transition: transform 0.3s, color 0.2s;
+    line-height: 1;
+  }
+  .event.open .chevron { transform: rotate(180deg); color: var(--gold-dim); }
+
+  /* ── Expandable body ── */
+  .card-body {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.3s ease, margin-top 0.3s ease;
+    margin-top: 0;
+  }
+  .event.open .card-body {
+    max-height: 600px;
+    opacity: 1;
+    margin-top: 14px;
+  }
+  .card-body p {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.75;
+    margin-bottom: 10px;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+  .card-body p:first-child { margin-top: 0; }
+  .card-body p:last-child { margin-bottom: 0; }
+  .card-body em { color: var(--gold-pale); font-style: italic; }
+
+  /* ── Acacian schism special callout ── */
+  .callout {
+    margin-top: 12px;
+    background: rgba(42,107,94,0.1);
+    border: 1px solid rgba(77,168,144,0.25);
+    border-radius: 4px;
+    padding: 10px 14px;
+  }
+  .callout-title {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--teal-light);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .callout p {
+    font-size: 13px !important;
+    color: var(--text-dim) !important;
+    border-top: none !important;
+    padding-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* ── Inner mini-timeline (Acacian) ── */
+  .mini-timeline {
+    margin-top: 14px;
+    border-left: 1px solid rgba(201,168,76,0.2);
+    padding-left: 16px;
+  }
+  .mini-step { margin-bottom: 10px; }
+  .mini-step:last-child { margin-bottom: 0; }
+  .mini-year {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    color: var(--gold-dim);
+    letter-spacing: 0.05em;
+    margin-bottom: 1px;
+  }
+  .mini-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .mini-desc {
+    font-size: 12px;
+    color: var(--text-faint);
+    line-height: 1.6;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .footer p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--text-faint);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 500px) {
+    .page { padding: 36px 16px 60px; }
+    .card-title { font-size: 16px; }
+    .era { margin-left: 36px; }
+    .spine { padding-left: 36px; }
+    .dot { left: -30px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="header">
+    <h1>Cismas en la Iglesia Católica</h1>
+    <p>De los primeros concilios al siglo XX</p>
+    <div class="header-rule">
+      <span></span><i>✦</i><span></span>
+    </div>
+  </header>
+
+  <!-- ═══════════════ ANTIGÜEDAD TARDÍA ═══════════════ -->
+  <div class="era">Antigüedad tardía</div>
+  <div class="spine">
+
+    <div class="event" onclick="toggle(this)">
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-left">
+            <div class="card-title">Cisma donatista</div>
+            <div class="pills">
+              <span class="pill pill-dim">Doctrina</span>
+            </div>
+          </div>
+          <div class="card-right">
+            <span class="year">311 d.C.</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Surgido en el norte de África, el donatismo sostenía que los sacramentos administrados por obispos que habían entregado las Escrituras durante la persecución romana —los <em>traditores</em>— eran inválidos. Donato de Casas Negras lideró la facción disidente.</p>
+          <p>Aunque el Concilio de Arles (314) y San Agustín de Hipona lo combatieron con sus escritos teológicos, el movimiento persistió hasta el siglo VII. Fue el primer gran cisma de base eclesiástica-moral de la historia cristiana.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="event" onclick="toggle(this)">
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-left">
+            <div class="card-title">Cisma arriano y concilios cristológicos</div>
+            <div class="pills">
+              <span class="pill pill-red">Cristología</span>
+            </div>
+          </div>
+          <div class="card-right">
+            <span class="year">325 – 451</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>El presbítero Arrio enseñó que el Hijo era una criatura inferior al Padre. El Concilio de Nicea (325) lo condenó formulando el <em>homoousios</em> (consustancial). Sin embargo, el arrianismo sobrevivió décadas entre emperadores y pueblos germánicos.</p>
+          <p>Le siguieron divisiones cristológicas: el nestorianismo, condenado en Éfeso (431), y el monofisismo, rechazado en Calcedonia (451). Las iglesias orientales que rechazaron Calcedonia —copta, siria, armenia— permanecen separadas hasta hoy.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="event" onclick="toggle(this)">
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-left">
+            <div class="card-title">Cisma de Acacio</div>
+            <div class="pills">
+              <span class="pill pill-teal">Oriente–Occidente</span>
+              <span class="pill pill-dim">Cristología política</span>
+            </div>
+          </div>
+          <div class="card-right">
+            <span class="year">484 – 519</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>El primer gran cisma formal entre Roma y Constantinopla, que duró 35 años. Su nombre viene del patriarca Acacio de Constantinopla, pero la raíz del conflicto fue el <em>Henotikon</em>, un edicto imperial del emperador Zenón que intentó reconciliar a calcedonianos y monofisitas sin mencionar el Concilio de Calcedonia (451).</p>
+          <p>El papa Félix III consideró que el edicto traicionaba la ortodoxia calcedónica y excomulgó a Acacio en 484. Acacio respondió borrando el nombre del papa de los dípticos litúrgicos de Constantinopla, consumando la ruptura. Fue la primera vez en la historia que un papa excomulgaba al patriarca de Constantinopla.</p>
+
+          <div class="mini-timeline">
+            <div class="mini-step">
+              <div class="mini-year">451</div>
+              <div class="mini-title">Concilio de Calcedonia</div>
+              <div class="mini-desc">Define las dos naturalezas de Cristo. Las iglesias monofisitas de Egipto y Siria lo rechazan.</div>
+            </div>
+            <div class="mini-step">
+              <div class="mini-year">482</div>
+              <div class="mini-title">El Henotikon de Zenón</div>
+              <div class="mini-desc">Edicto de unión que elude deliberadamente Calcedonia para atraer a los monofisitas. Roma lo interpreta como traición a la ortodoxia.</div>
+            </div>
+            <div class="mini-step">
+              <div class="mini-year">484</div>
+              <div class="mini-title">Excomunión mutua</div>
+              <div class="mini-desc">Félix III excomulga a Acacio. El patriarca borra el nombre del papa de los dípticos. Roma y Constantinopla quedan canónicamente separadas.</div>
+            </div>
+            <div class="mini-step">
+              <div class="mini-year">519</div>
+              <div class="mini-title">Fin del cisma: fórmula de Hormisdas</div>
+              <div class="mini-desc">El emperador Justino I acepta las condiciones de Roma. Justiniano (su sobrino) impulsa la reconciliación. La fórmula de Hormisdas sería invocada siglos después en debates sobre la infalibilidad papal.</div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <div class="callout-title">Por qué importa</div>
+            <p>El Cisma de Acacio es el «ensayo general» del Gran Cisma de 1054: demuestra por primera vez que Roma y Constantinopla pueden funcionar en ruptura formal durante décadas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /spine antigüedad -->
+
+  <!-- ═══════════════ ALTA EDAD MEDIA ═══════════════ -->
+  <div class="era">Alta Edad Media</div>
+  <div class="spine">
+
+    <div class="event" onclick="toggle(this)">
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-left">
+            <div class="card-title">Cisma de Focio</div>
+            <div class="pills">
+              <span class="pill pill-teal">Oriente–Occidente</span>
+            </div>
+          </div>
+          <div class="card-right">
+            <span class="year">863 – 867</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Cuando el laico Focio fue nombrado patriarca de Constantinopla, el papa Nicolás I lo rechazó y excomulgó a los obispos que lo habían ordenado. Focio respondió convocando un sínodo que declaró inválida la autoridad pontificia y atacó la adición del <em>Filioque</em> al Credo.</p>
+          <p>Aunque la reconciliación llegó en 879, este episodio anticipó las tensiones teológicas y de jurisdicción que explotarían dos siglos después. Es considerado un «prenuncio» del Gran Cisma.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /spine alta edad media -->
+
+  <!-- ═══════════════ BAJA EDAD MEDIA ═══════════════ -->
+  <div class="era">Baja Edad Media</div>
+  <div class="spine">
+
+    <div class="event" onclick="toggle(this)">
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-left">
+            <div class="card-title">Gran Cisma de Oriente y Occidente</div>
+            <div class="pills">
+              <span class="pill pill-teal">Oriente–Occidente</span>
+            </div>
+          </div>
+          <div class="card-right">
+            <span class="year">1054</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>El 16 de julio de 1054, el cardenal Humberto de Silva Cándida depositó una bula de excomunión sobre el altar de Santa Sofía en Constantinopla. El patriarca Miguel Cerulario respondió excomulgando a los legados papales.</p>
+          <p>Las causas acumuladas durante siglos incluían el <em>Filioque</em>, la jurisdicción papal universal, el uso del pan ázimo en la Eucaristía y la rivalidad político-cultural entre Roma y Bizancio. Esta separación entre la Iglesia Católica romana y la Ortodoxa oriental sigue vigente.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="event" onclick="toggle(this)">
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-left">
+            <div class="card-title">Cisma de Occidente — Gran Cisma Papal</div>
+            <div class="pills">
+              <span class="pill pill-gold">Papado</span>
+            </div>
+          </div>
+          <div class="card-right">
+            <span class="year">1378 – 1417</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Tras la elección de Urbano VI en Roma, los cardenales disconformes eligieron un antipapa en Aviñón (Clemente VII). Durante casi cuarenta años, la Iglesia tuvo dos —y luego tres— pretendientes al trono de San Pedro, cada uno con sus obispos, cardenales y seguidores.</p>
+          <p>El Concilio de Constanza (1414–1418) resolvió la crisis con la elección unánime de Martín V. Sin embargo, la crisis devastó el prestigio del papado y alimentó las corrientes conciliaristas que abrirían paso a la Reforma.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /spine baja edad media -->
+
+  <!-- ═══════════════ EDAD MODERNA ═══════════════ -->
+  <div class="era">Edad Moderna</div>
+  <div class="spine">
+
+    <div class="event" onclick="toggle(this)">
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-left">
+            <div class="card-title">Reforma protestante</div>
+            <div class="pills">
+              <span class="pill pill-red">Reforma</span>
+            </div>
+          </div>
+          <div class="card-right">
+            <span class="year">1517 –</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Martín Lutero publicó sus 95 tesis en 1517 cuestionando las indulgencias y la autoridad papal. La ruptura fue formalizada con la excomunión de Lutero en 1521. Le siguieron Calvino, Zuinglio y otros reformadores que fundaron tradiciones protestantes independientes.</p>
+          <p>El Concilio de Trento (1545–1563) fue la respuesta católica: reafirmó la doctrina sobre la justificación, los sacramentos y la autoridad del papa. La fractura entre catolicismo y protestantismo continúa siendo la más amplia en número de fieles.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="event" onclick="toggle(this)">
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-left">
+            <div class="card-title">Cisma anglicano</div>
+            <div class="pills">
+              <span class="pill pill-red">Reforma</span>
+            </div>
+          </div>
+          <div class="card-right">
+            <span class="year">1534</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Enrique VIII de Inglaterra promulgó el Acta de Supremacía, declarándose cabeza de la Iglesia de Inglaterra tras la negativa del papa Clemente VII a anular su matrimonio con Catalina de Aragón.</p>
+          <p>El anglicanismo desarrolló su propia identidad doctrinal (los Treinta y Nueve Artículos, 1563) y se expandió al mundo con el Imperio Británico. Aunque mantiene elementos litúrgicos católicos, su separación de Roma es formal y continúa vigente.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="event" onclick="toggle(this)">
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-left">
+            <div class="card-title">Jansenismo y cisma de Utrecht</div>
+            <div class="pills">
+              <span class="pill pill-dim">Doctrina</span>
+            </div>
+          </div>
+          <div class="card-right">
+            <span class="year">1724</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Tras décadas de conflicto en torno a las ideas de Cornelio Jansenio sobre la gracia y la predestinación, la arquidiócesis de Utrecht (Países Bajos) se separó de Roma en 1724 al consagrar su propio arzobispo sin aprobación papal.</p>
+          <p>Dio origen a la Iglesia Católica Antigua, que se consolidó en el siglo XIX y sigue existiendo hoy. Manteniendo la sucesión apostólica, rechaza la infalibilidad papal definida en 1870 y otras definiciones modernas del Concilio Vaticano I.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /spine edad moderna -->
+
+  <!-- ═══════════════ ÉPOCA CONTEMPORÁNEA ═══════════════ -->
+  <div class="era">Época Contemporánea</div>
+  <div class="spine">
+
+    <div class="event" onclick="toggle(this)">
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-left">
+            <div class="card-title">Cisma de la infalibilidad papal</div>
+            <div class="pills">
+              <span class="pill pill-gold">Papado</span>
+            </div>
+          </div>
+          <div class="card-right">
+            <span class="year">1870</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>El Concilio Vaticano I definió el dogma de la infalibilidad pontificia. Un grupo de obispos alemanes y suizos que rechazaron esta definición fundó la Iglesia Católica Antigua (Altkatholiken), liderada inicialmente por Ignaz von Döllinger.</p>
+          <p>Este movimiento se extendió por Alemania, Austria, Suiza y los Países Bajos. En 1889 sus obispos firmaron la Declaración de Utrecht y se unieron con la Iglesia Católica Antigua neerlandesa, formando la Unión de Utrecht, que reúne varias diócesis separadas de Roma hasta hoy.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="event" onclick="toggle(this)">
+      <div class="dot"></div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-left">
+            <div class="card-title">Cisma lefebvrista — FSSPX</div>
+            <div class="pills">
+              <span class="pill pill-red">Liturgia y tradición</span>
+            </div>
+          </div>
+          <div class="card-right">
+            <span class="year">1988</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>El arzobispo Marcel Lefebvre consagró cuatro obispos sin mandato pontificio en Écône (Suiza), acto por el que fue excomulgado junto a los consagrados. Lefebvre rechazaba las reformas litúrgicas del Concilio Vaticano II, especialmente la Misa de Pablo VI.</p>
+          <p>La Fraternidad Sacerdotal San Pío X (FSSPX) continúa en una situación canónica irregular: Juan Pablo II levantó las excomuniones en 2009 y Francisco ha dado pasos hacia la regularización, aunque el acuerdo doctrinal pleno sigue pendiente. La FSSPX opera con unos 600 sacerdotes en todo el mundo.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /spine contemporánea -->
+
+  <footer class="footer">
+    <p>Haz clic en cada entrada para expandir · Los cismas marcados con fecha abierta permanecen vigentes</p>
+  </footer>
+
+</div><!-- /page -->
+
+<script>
+  function toggle(el) {
+    el.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
